@@ -80,7 +80,13 @@ def handler(job):
     crop_mask = Image.new("L", (side, side), 0)
     crop_mask.paste(mask_d, (-x0, -y0))
 
-    if tier["sdxl"] and prompt and os.environ.get("KLASA_SDXL") == "1":
+    # Large mask: LaMa alone guesses; SDXL knows. Auto-prompt it.
+    mask_frac = sum(1 for v in mask.getdata() if v) / float(mask.width * mask.height)
+    if tier["sdxl"] and not prompt and mask_frac > 0.12:
+        prompt = ("seamless continuation of the surrounding scene, "
+                  "matching fabric texture, natural shading and seams, "
+                  "photorealistic, no object")
+    if tier["sdxl"] and prompt and os.environ.get("KLASA_SDXL", "1") == "1":
         pipe = get_sdxl()
         work = crop.resize((1024, 1024), Image.LANCZOS)
         work_mask = crop_mask.resize((1024, 1024), Image.NEAREST)
