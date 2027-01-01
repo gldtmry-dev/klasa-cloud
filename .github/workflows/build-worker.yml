@@ -34,6 +34,7 @@ jobs:
           cache-to: type=gha,mode=max
       - name: Smoke test handler startup (free)
         run: |
+          docker pull ghcr.io/${{ github.repository_owner }}/klasa-cloud:${{ github.sha }}
           timeout 25 docker run --rm ghcr.io/${{ github.repository_owner }}/klasa-cloud:${{ github.sha }} > smoke.log 2>&1 || true
           cat smoke.log
           grep -q "klasa worker starting" smoke.log
