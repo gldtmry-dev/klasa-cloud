@@ -48,7 +48,7 @@ def get_gen():
     if _gen is None:
         import torch
         from diffusers import AutoPipelineForText2Image
-        _gen = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", torch_dtype=torch.float16, variant="fp16").to("cuda")
+        _gen = AutoPipelineForText2Image.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float16, variant="fp16").to("cuda")
     return _gen
 
 def b64_to_img(s):
@@ -64,7 +64,7 @@ def handler(job):
     inp = job["input"]
     if inp.get("mode") == "generate":
         pipe = get_gen()
-        out = pipe(prompt=inp.get("prompt", ""), num_inference_steps=4, guidance_scale=0.0, width=int(inp.get("width", 768)), height=int(inp.get("height", 768))).images[0]
+        out = pipe(prompt=inp.get("prompt", ""), num_inference_steps=28, guidance_scale=7.0, width=int(inp.get("width", 768)), height=int(inp.get("height", 768))).images[0]
         return {"image": img_to_b64(out.convert("RGB")), "ms": int((time.time() - t0) * 1000)}
     tier = TIERS.get(inp.get("tier", "v1"), TIERS["v1"])
     prompt = (inp.get("prompt") or "").strip()
