@@ -42,6 +42,15 @@ def get_sdxl():
             torch_dtype=torch.float16, variant="fp16").to("cuda")
     return _sdxl
 
+_gen = None
+def get_gen():
+    global _gen
+    if _gen is None:
+        import torch
+        from diffusers import AutoPipelineForText2Image
+        _gen = AutoPipelineForText2Image.from_pretrained("stabilityai/sdxl-turbo", torch_dtype=torch.float16, variant="fp16").to("cuda")
+    return _gen
+
 def b64_to_img(s):
     return Image.open(io.BytesIO(base64.b64decode(s))).convert("RGB")
 
@@ -53,6 +62,10 @@ def img_to_b64(img, fmt="JPEG", q=95):
 def handler(job):
     t0 = time.time()
     inp = job["input"]
+    if inp.get("mode") == "generate":
+        pipe = get_gen()
+        out = pipe(prompt=inp.get("prompt", ""), num_inference_steps=4, guidance_scale=0.0, width=int(inp.get("width", 768)), height=int(inp.get("height", 768))).images[0]
+        return {"image": img_to_b64(out.convert("RGB")), "ms": int((time.time() - t0) * 1000)}
     tier = TIERS.get(inp.get("tier", "v1"), TIERS["v1"])
     prompt = (inp.get("prompt") or "").strip()
     img = b64_to_img(inp["image"])
