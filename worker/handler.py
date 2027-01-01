@@ -97,6 +97,8 @@ def handler(job):
     else:
         filled = get_lama()(crop, crop_mask).convert("RGB")
 
+if filled.size != crop.size:
+        filled = filled.resize(crop.size, Image.LANCZOS)
     # Feathered composite: outside mask+feather = original pixels.
     alpha = crop_mask.filter(ImageFilter.GaussianBlur(tier["feather"]))
     result = img.copy()
