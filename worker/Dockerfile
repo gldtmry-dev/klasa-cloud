@@ -4,6 +4,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 # Pre-download LaMa weights into the image (no cold-start download)
 RUN python -c "from simple_lama_inpainting import SimpleLama; SimpleLama()"
+RUN python -c "from huggingface_hub import snapshot_download; snapshot_download('stabilityai/sd-turbo')"
 COPY handler.py .
 ENTRYPOINT []
 CMD ["python", "-u", "handler.py"]
