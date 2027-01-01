@@ -110,4 +110,5 @@ if filled.size != crop.size:
     return {"image": img_to_b64(result), "tier": inp.get("tier", "v1"),
             "ms": int((time.time() - t0) * 1000)}
 
+print("klasa worker starting", flush=True)
 runpod.serverless.start({"handler": handler})
