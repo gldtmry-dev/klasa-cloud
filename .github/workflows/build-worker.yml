@@ -32,5 +32,10 @@ jobs:
             ghcr.io/${{ github.repository_owner }}/klasa-cloud:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      - name: Smoke test handler startup (free)
+        run: |
+          timeout 25 docker run --rm ghcr.io/${{ github.repository_owner }}/klasa-cloud:${{ github.sha }} > smoke.log 2>&1 || true
+          cat smoke.log
+          grep -q "klasa worker starting" smoke.log
       - name: Image name for RunPod
         run: echo "RunPod image = ghcr.io/${{ github.repository_owner }}/klasa-cloud:latest (make the GHCR package public, or add registry credentials in RunPod)"
