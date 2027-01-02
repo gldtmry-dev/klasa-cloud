@@ -48,7 +48,7 @@ def get_gen():
     if _gen is None:
         import torch
         from diffusers import AutoPipelineForText2Image
-        _gen = AutoPipelineForText2Image.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float16, variant="fp16").to("cuda")
+        _gen = AutoPipelineForText2Image.from_pretrained("SG161222/RealVisXL_V4.0", torch_dtype=torch.float16, variant="fp16").to("cuda")
     return _gen
 
 def b64_to_img(s):
