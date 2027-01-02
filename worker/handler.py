@@ -39,7 +39,7 @@ def get_sdxl():
         from diffusers import AutoPipelineForInpainting
         _sdxl = AutoPipelineForInpainting.from_pretrained(
             "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
-            torch_dtype=torch.float16, variant="fp16").to("cuda")
+            torch_dtype=torch.float16).to("cuda")
     return _sdxl
 
 _gen = None
@@ -48,7 +48,7 @@ def get_gen():
     if _gen is None:
         import torch
         from diffusers import AutoPipelineForText2Image
-        _gen = AutoPipelineForText2Image.from_pretrained("SG161222/RealVisXL_V4.0", torch_dtype=torch.float16, variant="fp16").to("cuda")
+        _gen = AutoPipelineForText2Image.from_pretrained("SG161222/RealVisXL_V4.0", torch_dtype=torch.float16).to("cuda")
     return _gen
 
 def b64_to_img(s):
